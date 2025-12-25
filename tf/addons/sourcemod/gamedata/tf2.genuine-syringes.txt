@@ -1,0 +1,56 @@
+"Games"
+{
+	"tf"
+	{
+		"Functions"
+		{
+			"CTFWeaponBase::PrimaryAttack"
+			{
+				"offset"		"CTFWeaponBase::PrimaryAttack"
+				"hooktype"		"entity"
+				"return"		"void"
+				"this"			"entity"
+			}
+		}
+
+		"Offsets"
+		{
+			"CTFWeaponBase::PrimaryAttack"
+			{
+				"linux" "293"
+				"windows" "287"
+			}
+		}
+		
+		"Addresses"
+		{
+			"g_TouchTrace"
+			{
+				"windows"
+				{
+					"signature" "references g_TouchTrace"
+					"read" "37"
+				}
+				
+				"linux"
+				{
+					"signature" "CBaseEntity::GetTouchTrace"
+					"read" "1" // mov eax, offset _ZL12g_TouchTrace
+				}
+			}
+		}
+		
+		"Signatures"
+		{
+			"references g_TouchTrace"
+			{
+				"windows" "\x55\x8B\xEC\x56\x8B\x75\x08\x57\x8B\xF9\x85\xF6\x74\x30\x8B\x86\x2A\x2A\x2A\x2A\x0B\x87\x2A\x2A\x2A\x2A\xA9\x00\x00\x00\x08\x75\x1D\xFF\x75\x0C\xB9"
+			}
+			
+			"CBaseEntity::GetTouchTrace"
+			{
+				"linux" "@_ZN11CBaseEntity13GetTouchTraceEv"
+			}
+		}
+	}
+}
